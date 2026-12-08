@@ -1,0 +1,78 @@
+
+:root {
+  color-scheme: light;
+  --ink: #162b2b; --muted: #526365; --paper: #fff; --surface: #f2f6f5;
+  --edge: #c8d7d3; --tone: #075d53; --tone-dark: #06463f; --pale: #e2f3ef;
+  font-family: system-ui, -apple-system, "Segoe UI", "Yu Gothic UI", sans-serif;
+}
+* { box-sizing: border-box }
+[hidden] { display: none !important }
+body { margin: 0; background: var(--surface); color: var(--ink); line-height: 1.65 }
+main { width: min(100% - 32px, 690px); margin: 0 auto; padding: 24px 0 48px }
+h1 { margin: 0; font-size: clamp(1.3rem, 4vw, 1.75rem); line-height: 1.3 }
+h2 { margin: 0 0 .35em; font-size: clamp(1.2rem, 4.8vw, 1.6rem); line-height: 1.38 }
+p { margin: .25em 0 .8em }
+a { color: var(--tone); text-underline-offset: .18em }
+button, input, textarea { font: inherit; color: inherit }
+button {
+  line-height: 1.35; cursor: pointer; min-height: 46px; padding: 9px 13px;
+  border: 1px solid #92aaa3; border-radius: 8px; background: var(--paper)
+}
+button:hover { background: var(--pale) }
+button:disabled { color: #5b696a; background: #eff3f2; cursor: default }
+button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible, summary:focus-visible, audio:focus-visible {
+  outline: 3px solid #13786a; outline-offset: 3px
+}
+button.primary { color: #fff; background: var(--tone); border-color: var(--tone) }
+button.primary:hover { background: var(--tone-dark) }
+button[aria-pressed="true"] { background: var(--pale); border: 2px solid var(--tone); padding: 8px 12px; font-weight: 650 }
+button.primary[aria-pressed="true"] { background: var(--tone-dark); color: #fff }
+button.text-button { border: 1px solid transparent; color: var(--tone); min-height: 44px; background: transparent }
+button.text-button:hover { background: var(--pale) }
+.masthead, .topline, .row, .tools, .media-extra, .actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px }
+.masthead { justify-content: space-between; border-bottom: 1px solid var(--edge); padding-bottom: 10px }
+.masthead nav { display: flex; align-items: center; gap: 12px; font-size: .94rem }
+.masthead a { display: inline-flex; align-items: center; min-height: 44px }
+.panel { background: var(--paper); border: 1px solid var(--edge); border-radius: 13px; padding: clamp(14px, 4vw, 28px) }
+#status { min-height: 1.65em; font-size: .92rem; color: var(--muted); margin: .55em 0 .7em }
+#status.error { color: #8a3221 }
+.topline { justify-content: space-between }
+#progress { margin: 0; color: var(--muted); font-variant-numeric: tabular-nums; font-size: .9rem }
+#instruction, .muted, details p { color: var(--muted) }
+#instruction:empty, #remaining:empty { display: none }
+.courses, .options { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px }
+.courses { margin: 18px 0 10px }
+.courses button { min-height: 70px; font-weight: 680 }
+small { display: block; font-size: .82rem; margin-top: 3px; font-weight: normal }
+.players { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 0 }
+.players button { min-height: 56px; flex: 1 1 125px }
+.players .repeat { flex: 0 1 120px }
+.media-extra { margin-bottom: 9px }
+.media-extra:has(> :not([hidden])) { border-bottom: 1px solid var(--edge) }
+.media-extra:not(:has(> :not([hidden]))) { margin-bottom: 14px }
+.options button { text-align: left; overflow-wrap: anywhere }
+#answers > label, .supplement label { display: block; margin: 8px 0 }
+input:not([type="radio"]):not([type="checkbox"]):not([type="range"]), textarea {
+  display: block; width: 100%; border: 1px solid #8ca5a1; border-radius: 7px; min-height: 46px; padding: 8px 11px; background: #fff
+}
+textarea { min-height: 84px; resize: vertical }
+input[type="radio"], input[type="checkbox"], input[type="range"] { accent-color: var(--tone) }
+.row label { display: inline-flex; min-height: 44px; align-items: center; gap: 4px; cursor: pointer }
+summary { min-height: 42px; padding: 8px 0; cursor: pointer; color: var(--tone) }
+.wide { width: 100%; margin: 4px 0 8px }
+.foot { display: grid; grid-template-columns: 1.25fr 1fr 1fr; gap: 7px; padding-top: 4px }
+.foot button { font-size: .92rem; padding-inline: 5px }
+.tools { justify-content: space-between; margin-top: 7px; font-size: .86rem }
+.tools p { margin: 0 0 .5em }
+.supplement { padding: 9px 12px; background: var(--surface); border-radius: 8px; margin-top: 8px }
+.history-row { display: flex; align-items: center; justify-content: space-between; gap: 9px; border-top: 1px solid var(--edge); padding: 8px 0 }
+.sensor { width: 100%; height: 74px; display: block; background: var(--surface); border-radius: 8px }
+#sensorPanel > p { font-size: .85rem; color: var(--muted) }
+#timing input { width: 100%; min-height: 42px }
+@media (max-width: 420px) {
+  main { width: calc(100% - 20px); padding-top: 12px }
+  .masthead nav { gap: 4px; font-size: .87rem }
+  .masthead nav button { padding-inline: 3px }
+  .options button { padding-inline: 7px }
+  .options button[aria-pressed="true"] { padding-inline: 6px }
+}
